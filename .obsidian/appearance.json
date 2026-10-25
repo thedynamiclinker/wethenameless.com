@@ -1,0 +1,18 @@
+{
+  "cssTheme": "Everforest",
+  "theme": "obsidian",
+  "enabledCssSnippets": [
+    "code",
+    "font-general",
+    "font-mono",
+    "font-phoenician",
+    "font-serif",
+    "font-size",
+    "hide-properties",
+    "howto",
+    "image",
+    "ld",
+    "proto",
+    "tags"
+  ]
+}

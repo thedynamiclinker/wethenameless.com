@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Λ → Δ.md",
+                "file": "The Book.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Λ → Δ"
+              "title": "The Book"
             }
           }
         ]
@@ -189,7 +189,7 @@
   "active": "adc698942b6755e8",
   "lastOpenFiles": [
     "publish.css",
-    "Λ → Δ.md",
+    "The Book.md",
     "Welcome.md"
   ]
 }

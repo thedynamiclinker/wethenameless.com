@@ -1,19 +1,19 @@
 
 Do you wish you read the bible more, but have trouble staying focused?
 
-![[include/cant-focus-when-trying-to-read-my-bible.png]]
+![[include/struggling-to-read-my-bible-brief.png]]
 
 Have you ever really wanted to read it but still lose interest a few chapters in?
 
-![[include/im-trying-to-read-the-bible-but-i-get-bored-easily.png]]
+![[include/i-have-trouble-reading-the-bible-and-staying-intrigued-brief.png]]
 
 Even people who love reading can find the bible a chore.
 
-![[include/zero-motivation-to-read-the-bible.png]]
+![[include/reading-the-bible-is-such-a-burden-brief.png]]
 
 Why does this book have more translations than any other book in history, but not a single one of them seems to have really solved the problems people need help solving?
 
-![[include/reading-the-bible-for-the-first-time-dont-want-to-burn-out.png]]
+![[include/why-is-it-so-hard-for-me-to-read-the-bible-brief.png]]
 
 No book in history has had a larger impact on world culture than the bible.
 

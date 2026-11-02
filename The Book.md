@@ -33,15 +33,21 @@ So why do [[The Need|so many people]] desperately want to read the book, but can
 
 How can there be such a massive demand for something so important to so many people, but so few creative attempts to tackle the problem in a new way?
 
-We think we know why. The people and groups who know and love the book enough to solve it can't or don't or won't. Just due to the way we humans work, the people who've devoted enough of their lives to the bible to be able to solve this problem typically also happen to revere the book to much to try, and if they don't, like if instead they get disenchanted with the book along the way, then they typically decide to do something else with their day than find a way to write something to address [[The Need]] all those people have.
+We think we know why.
 
-What if instead you had a friend with you through every single verse, one who knew and loved the bible enough to help you solve the problem, but who somehow also had just the right brain damage to write a bible irreverently reverent enough to give you what you need.
+The people and groups who know and love The Book enough to address The Need either can't or don't or won't.
 
-To point out all the things that the book's earliest readers would have understood without needing the text to explain to them, stuff that's known but stuck in scholarly monographs you don't have the time or background to ever read.
+Just cuz of the basic way that we humans tend to work, the few who've devoted enough of their lives to The Book to be able to address The Need also tend to revere or fear or respect or believe in the book so much that addressing The Need is something they're qualified to do, but too \[something, some respectful thing\] to even try to achieve; and if they don't have \[that thing\] that much, like if instead they end up getting disenchanted with The Book along the way, then they typically also decide to do something else with their day, something like fishing or playing the trombone or writing some other kind of books, something that isn't focused on The Book and on addressing The Need.
 
-Just suppose you had a friend who loves the book to read it with you, and help you hear it in the ways that its original authors likely meant, a friend no agenda or no interest in changing anything you believe, except for that one belief about how the bible's hard to read.
+What if instead you had a friend with you through every single verse, one who knew and loved The Book enough to help you solve that problem of The Need, but who also somehow had just the right kind of brain damage to write the sort of thing that everyone else who knows The Book enough would never ever write, and who therefore unfortunately also can't address The Need. Just imagine, it's hypothetical, play along. That sort of friend, but somehow we could cram the person in a book.
 
-... anyways, to change the subject entirely, here's a book.[^1]
+To point out all the things that the earliest readers of The Book back around 950 BC would have understood without needing the text to explain it to them, stuff that's known now among scholarly but stuck in scholarly type monographs of the sort that you don't have the time or energy or vocabulary to read.
+
+Just suppose someone who loves The Book could come along and read it with you, to help you hear The Book in ways its original authors likely meant, a friend with no agenda and no interest in changing any stuff that you believe, except for that one belief about how the Bible's hard to read.
+
+Anyways, to change the subject entirely, here's a book.[^1]
+
+There may or may not be something inside it you need.
 
 ## Genesis
 

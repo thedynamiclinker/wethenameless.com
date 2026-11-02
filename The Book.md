@@ -1,8 +1,9 @@
-Do you wish you read the bible more, but have trouble staying focused? A lot of people are asking the same question.
+
+Do you wish you read the bible more, but have trouble staying focused?
 
 ![[089-cant-focus-when-trying-to-read-my-bible.png]]
 
-You can want to read it and still lose interest a few chapters in.
+Have you ever really wanted to read it but still lose interest a few chapters in?
 
 ![[065-im-trying-to-read-the-bible-but-i-get-bored-easily.png]]
 
@@ -10,15 +11,23 @@ Even people who love reading can find the bible a chore.
 
 ![[079-zero-motivation-to-read-the-bible.png]]
 
-And trying another translation doesn't always help. People keep asking for something that makes the text easier to follow and more interesting to read.
+Why does this book have more translations than any other book in history, but not a single one of them seems to have really solved the problems people need help solving?
 
 ![[084-reading-the-bible-for-the-first-time-dont-want-to.png]]
 
-These are [[The Need|a few of many people asking for help]]. What if you had a friend there with you, through every verse, pointing out whenever something strange and interesting is going on?
+No book in history has had a larger impact on world culture than the bible.
 
-A friend to give you the missing context, help you hear the double meanings, the Hebrew puns and playful tricks on a letter's sound or shape.
+So why does it seem like [[The Want|so many people]] want to read the book but can't?
 
-Someone with no agenda about what you should believe about any God or Gods, just there for the text, because they love it and want to show you.
+How is it possible that there's such a massive demand for something that's this important to this many people, but so few genuinely novel attempts to tackle the problem head on?
+
+We think we know why.
+
+What if you had a friend there with you, through every verse.
+
+To point out all the things that the book's earliest readers would have understood without needing the text to explain.
+
+Just a friend who loves the book, and can help you hear it in ways the authors likely meant, without any agenda or any interest in changing whatever you personally believe.
 
 ---
 

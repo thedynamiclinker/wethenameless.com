@@ -1,30 +1,33 @@
-Do you want to read the bible, but have trouble staying focusing?
+
+Do you wish you read the bible more, but have trouble staying focused?
 
 ![[include/cant-focus-when-trying-to-read-my-bible.png]]
 
-Maybe you start with real curiosity, only to lose interest a few chapters in.
+Have you ever really wanted to read it but still lose interest a few chapters in?
 
 ![[include/im-trying-to-read-the-bible-but-i-get-bored-easily.png]]
 
-Even people who love reading can find this particular book a chore.
+Even people who love reading can find the bible a chore.
 
 ![[include/zero-motivation-to-read-the-bible.png]]
 
-And trying another translation doesn't always make it easier.
+Why does this book have more translations than any other book in history, but not a single one of them seems to have really solved the problems people need help solving?
 
 ![[include/reading-the-bible-for-the-first-time-dont-want-to-burn-out.png]]
 
-[[The People|These people are far from alone.]] Some read for their faith. Others want to understand the stories, the history, or the people around them.
+No book in history has had a larger impact on world culture than the bible.
 
-They keep asking for help getting into the book and staying with it. What would make them want to turn the next page?
+So why does it seem like [[The Need|so many people]] want to read the book but can't?
 
-What if you had a friend there with you, through every verse?
+How is it possible that there's such a massive demand for something that's this important to this many people, but so few genuinely novel attempts to tackle the problem head on?
 
-To point out the things the book's earliest readers would have understood without needing the text to explain. To help you follow the story, see why a strange detail matters, and enjoy finding out what happens next.
+We think we know why.
 
-Just a friend who loves the book, without any interest in changing whatever you personally believe.
+What if you had a friend there with you, through every verse.
 
-That's the idea behind *We The Nameless: Genesis*.
+To point out all the things that the book's earliest readers would have understood without needing the text to explain.
+
+Just a friend who loves the book, and can help you hear it in ways the authors likely meant, without any agenda or any interest in changing whatever you personally believe.
 
 ---
 

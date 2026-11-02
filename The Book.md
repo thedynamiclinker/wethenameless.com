@@ -17,7 +17,7 @@ Why does this book have more translations than any other book in history, but no
 
 No book in history has had a larger impact on world culture than the bible.
 
-So why does it seem like [[The Want|so many people]] want to read the book but can't?
+So why does it seem like [[The Need|so many people]] want to read the book but can't?
 
 How is it possible that there's such a massive demand for something that's this important to this many people, but so few genuinely novel attempts to tackle the problem head on?
 

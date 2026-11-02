@@ -1,17 +1,24 @@
+Do you wish you read the bible more, but have trouble staying focused? A lot of people are asking the same question.
 
-Do you wish you read the bible more, but have trouble staying focused?
+![[089-cant-focus-when-trying-to-read-my-bible.png]]
 
-Have you had trouble finding excitement you wish you felt for the text?
+You can want to read it and still lose interest a few chapters in.
 
-Do you want to connect with the original text in all its difficulty, but can't seem to stay motivated or avoid feeling overwhelmed?
+![[065-im-trying-to-read-the-bible-but-i-get-bored-easily.png]]
 
-Do you wish you had someone there with you, through every single verse, a friend who'd stop and tell you whenever something strange and interesting is going on in each verse.
+Even people who love reading can find the bible a chore.
 
-A friend to give you the missing context, help you hear the double meanings, the Hebrew puns and playful tricks on a letter's sound or shape -- things that any child could have seen then -- but even smart devoted adults have trouble seeing now, because our children's classrooms aren't decorated with paleo-Hebrew script, nor do the current events and political strife of 1000 B.C. show up on our modern screens when we watch the nightly news.
+![[079-zero-motivation-to-read-the-bible.png]]
 
-Do you wish you could have the sort of friend with no agenda, one who doesn't try to change what you believe about any God or Gods because they're the sort of friend who isn't there to push this belief or that, they're just there for the text, because they love it and want to show you.
+And trying another translation doesn't always help. People keep asking for something that makes the text easier to follow and more interesting to read.
 
+![[084-reading-the-bible-for-the-first-time-dont-want-to.png]]
 
+These are [[The Need|a few of many people asking for help]]. What if you had a friend there with you, through every verse, pointing out whenever something strange and interesting is going on?
+
+A friend to give you the missing context, help you hear the double meanings, the Hebrew puns and playful tricks on a letter's sound or shape.
+
+Someone with no agenda about what you should believe about any God or Gods, just there for the text, because they love it and want to show you.
 
 ---
 

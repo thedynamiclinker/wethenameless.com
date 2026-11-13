@@ -1,15 +1,15 @@
 
 Do you wish you read the bible more, but have trouble staying focused?
 
-![[include/struggling-to-read-my-bible-brief.png]]
+![[struggling-to-read-my-bible-brief.png]]
 
 It's hard to overstate how many others feel the same.
 
-![[include/i-have-trouble-reading-the-bible-and-staying-intrigued-brief.png]]
+![[i-have-trouble-reading-the-bible-and-staying-intrigued-brief.png]]
 
 Literally billions among the religious of the world are curious, but find it impossible.
 
-![[include/reading-the-bible-is-such-a-burden-brief.png]]
+![[reading-the-bible-is-such-a-burden-brief.png]]
 
 Most of the curious but non-religious seem to feel the same thing.
 
@@ -19,7 +19,7 @@ This may be the most universal experience on earth, at least of the ones that so
 
 After all, no book in history has had a larger impact on the world.
 
-![[include/why-is-it-so-hard-for-me-to-read-the-bible-brief.png]]
+![[why-is-it-so-hard-for-me-to-read-the-bible-brief.png]]
 
 No book in history has more translations in more languages.
 

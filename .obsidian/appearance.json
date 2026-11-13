@@ -14,5 +14,6 @@
     "ld",
     "proto",
     "tags"
-  ]
+  ],
+  "showRibbon": true
 }

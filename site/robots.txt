@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wethenameless.com/sitemap.xml

@@ -1,7 +1,10 @@
 const legacyPages = new Map([
   ['/The Book', '/#genesis'],
   ['/The Need', '/#project'],
-  ['/Start with Sumerian', '/sumerian'],
+  ['/Start with Sumerian', '/'],
+  ['/Start with Sumerian.md', '/'],
+  ['/sumerian', '/'],
+  ['/sumerian.html', '/'],
 ]);
 
 export default {

@@ -18,12 +18,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Noto Sans Cuneiform";
-  src: url("lesson-cuneiform.woff2") format("woff2");
-  font-display: swap;
-}
-
 :root {
   --paper: #f8f4ec;
   --wash: #eee5d5;
@@ -183,12 +177,31 @@ p + p { margin-top: 1rem; }
 
 .manuscript-cover figcaption { color: var(--cream); font-size: .85rem; }
 
+.tooby-section { color: var(--cream); background: var(--pine); }
+.tooby-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.6fr);
+  gap: clamp(1.5rem, 6vw, 5rem);
+  padding-block: clamp(2.65rem, 6vw, 5.25rem);
+}
+
+.tooby-feature p { color: inherit; }
+.tooby-feature figcaption p { margin-block: .55rem; }
+.tooby-feature figcaption a { color: #f5d6a6; font-size: .92rem; }
+.tooby-feature blockquote { max-width: 46rem; margin: 0; color: #f0e6d1; }
+.tooby-feature .tyndale-quote {
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid #e6bf82;
+  color: var(--cream);
+  font: clamp(1.8rem, 3.1vw, 3.1rem)/1.08 var(--display);
+}
+
 .book-section { padding-block: clamp(3rem, 6.2vw, 5.4rem); }
 .section-intro { max-width: 41rem; margin-bottom: clamp(1.5rem, 3vw, 2.35rem); }
 .section-intro p { margin-top: .9rem; font-size: 1.07rem; }
 .section-intro h2 { text-wrap: wrap; }
 .page-grid { display: grid; gap: clamp(1rem, 2.4vw, 1.8rem); }
-.front-matter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.front-matter-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .commentary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .page-link {
@@ -335,40 +348,13 @@ body:has(.page-viewer[open]) { overflow: hidden; }
 
 .editions a:hover { border-color: var(--rust); color: var(--rust); }
 .editions span { color: var(--rust); margin-inline-start: .2rem; }
-.lesson-promo {
-  display: grid;
-  grid-template-columns: 1fr .9fr;
-  align-items: center;
-  gap: clamp(2rem, 6vw, 5rem);
-  padding: clamp(1.6rem, 5vw, 4rem);
-  border-radius: .28rem;
-  color: var(--cream);
-  background: var(--pine);
-}
-
-.lesson-promo p { max-width: 28rem; margin-block: .9rem; color: #eee2c9; }
-.lesson-promo a { color: #f5d6a6; }
-.lesson-promo img { width: 100%; border: 1px solid #e9d6b5; border-radius: .2rem; }
-.site-footer { margin-top: clamp(2.5rem, 5vw, 4.25rem); padding-block: 1.65rem; border-top: 1px solid var(--line); }
-
-.lesson-page { padding-block: clamp(2.5rem, 6vw, 5rem) 1rem; }
-.lesson-content { max-width: 44rem; margin-inline: auto; }
-.lesson-content h1 { margin-top: .45rem; }
-.lesson-content h2 { font-size: clamp(2.5rem, 4vw, 3.55rem); text-wrap: wrap; }
-.lesson-content .standfirst { margin-block: 1.3rem 1rem; }
-.lesson-content section { margin-block: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
-.lesson-content h2 + p, .lesson-content img { margin-top: 1rem; }
-.lesson-content img { border-radius: .2rem; }
-.lesson-content table { width: 100%; border-collapse: collapse; margin-block: 1rem; text-align: start; }
-.lesson-content :is(th, td) { padding: .55rem .6rem; border-bottom: 1px solid var(--line); text-align: start; }
-.cuneiform { font-family: "Noto Sans Cuneiform", serif; }
-.lesson-content td .cuneiform { font-size: 1.55rem; }
+.site-footer { padding-block: 1.65rem; border-top: 1px solid var(--line); }
 
 @media (max-width: 55rem) {
   .hero { gap: 1.85rem; }
   .hero-break { display: none; }
   .cover-stage { min-height: 19rem; }
-  .front-matter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .front-matter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 42rem) {
@@ -376,7 +362,7 @@ body:has(.page-viewer[open]) { overflow: hidden; }
   .header-inner, .footer-inner { flex-wrap: wrap; }
   .header-inner { padding-block: .75rem; gap: .55rem 1.1rem; }
   .site-nav a { padding-block: .15rem; }
-  .hero, .project-grid, .genesis-grid, .lesson-promo, .source-grid, .featured-note { grid-template-columns: 1fr; }
+  .hero, .project-grid, .genesis-grid, .tooby-feature, .source-grid, .featured-note { grid-template-columns: 1fr; }
   .hero { padding-top: 2.55rem; }
   .hero-copy .standfirst { margin-top: 1rem; }
   .hero-actions { margin-top: 1.15rem; }
@@ -386,9 +372,8 @@ body:has(.page-viewer[open]) { overflow: hidden; }
   .manuscript-cover a { width: min(70%, 13rem); max-width: none; margin: 0; }
   .featured-note figure { max-width: min(100%, 20rem); }
   .featured-note > div { grid-row: 1; }
-  .commentary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .front-matter-grid, .commentary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .purchase-cover { justify-self: start; }
   .project-grid, .genesis-grid { padding-block: 2.6rem; }
   h2 { text-wrap: wrap; }
-  .lesson-promo { gap: 1.25rem; }
 }

@@ -8,7 +8,7 @@ We make editions and lessons that give readers more of what early readers brough
 
 ## A little further back
 
-When the journals went quiet in [the Root Enterprise story](https://github.com/thedynamiclinker/the-root-enterprise#readme), we picked up the old books. Back to the words people heard, back to the stories they knew, back to what a reader was expected to bring to the page.
+When the journals went quiet in [the Root Enterprise story](https://github.com/the-root-enterprise#our-story), we picked up the old books. Back to the words people heard, back to the stories they knew, back to what a reader was expected to bring to the page.
 
 ## Start here
 

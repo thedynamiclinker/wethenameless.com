@@ -323,6 +323,10 @@ p + p { margin-top: 1rem; }
 .source-credits a { font-weight: 650; }
 
 .verse-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 3rem); max-width: 50rem; }
+.scholarship-intro { max-width: 50rem; }
+.scholarship-example + .scholarship-example { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.scholarship-detail { align-items: start; }
+.scholarship-detail .section-intro { margin-bottom: 0; }
 .commentary-section { background: var(--note-wash); border-block: 1px solid var(--line); }
 .featured-note {
   display: grid;
@@ -431,7 +435,7 @@ body:has(.page-viewer[open]) { overflow: hidden; }
   .site-nav { grid-area: 2 / 1 / auto / -1; }
   .appearance-toggle { grid-area: 1 / 2; }
   .site-nav a { padding-block: .15rem; }
-  .hero, .project-grid, .genesis-grid, .tooby-feature, .source-grid, .featured-note { grid-template-columns: 1fr; }
+  .hero, .project-grid, .genesis-grid, .tooby-feature, .source-grid, .featured-note, .scholarship-detail { grid-template-columns: 1fr; }
   .hero { padding-top: 2.55rem; }
   .hero-copy .standfirst { margin-top: 1rem; }
   .hero-actions { margin-top: 1.15rem; }

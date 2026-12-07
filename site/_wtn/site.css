@@ -18,20 +18,45 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Root Han";
+  src: url("root-han.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+65E5, U+6708;
+}
+
 :root {
   --paper: #f8f4ec;
   --wash: #eee5d5;
+  --note-wash: #efe8dc;
   --ink: #211e19;
   --muted: #575044;
   --line: #d9cbbb;
   --rust: #843f2c;
   --pine: #20372d;
   --cream: #f8efdc;
+  --action-bg: var(--pine);
+  --action-ink: var(--cream);
   --display: "Instrument Serif", Georgia, serif;
   font-family: "DM Sans", system-ui, sans-serif;
   color: var(--ink);
   background: var(--paper);
   line-height: 1.65;
+  color-scheme: light;
+}
+
+:root[data-appearance="moon"] {
+  --paper: #1e211e;
+  --wash: #252a25;
+  --note-wash: #272a25;
+  --ink: #f3ecdd;
+  --muted: #c8c1b2;
+  --line: #444a40;
+  --rust: #e1b98b;
+  --pine: #28342d;
+  --action-bg: #ddbd93;
+  --action-ink: #28241d;
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -64,7 +89,14 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   gap: 1rem 2rem;
 }
 
-.header-inner { min-height: 4.8rem; }
+.header-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: clamp(.9rem, 2vw, 1.5rem);
+  min-height: 4.8rem;
+}
+
+.header-inner .wordmark { justify-self: start; }
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -78,15 +110,30 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 }
 
 .press-mark {
-  display: grid;
-  place-items: center;
   width: 2rem;
   height: 2rem;
+  flex: none;
   border-radius: .2rem;
-  color: var(--cream);
-  background: var(--pine);
-  font-size: 1.35rem;
+  box-shadow: 0 0 0 1px var(--line);
 }
+
+.appearance-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: .24rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.2rem/1 "Root Han", serif;
+  cursor: pointer;
+}
+
+.appearance-toggle[hidden] { display: none; }
+.appearance-toggle:hover { border-color: var(--rust); color: var(--rust); }
+.appearance-toggle:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
 
 .site-nav, .footer-inner nav { display: flex; flex-wrap: wrap; gap: .45rem clamp(1rem, 3vw, 2.25rem); }
 .site-nav a, .footer-inner nav a { color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 600; }
@@ -120,15 +167,15 @@ p + p { margin-top: 1rem; }
   align-items: center;
   justify-content: center;
   padding: .75rem 1rem;
-  border: 1px solid var(--pine);
+  border: 1px solid var(--action-bg);
   border-radius: .2rem;
-  color: var(--cream);
-  background: var(--pine);
+  color: var(--action-ink);
+  background: var(--action-bg);
   font-weight: 650;
   text-decoration: none;
 }
 
-.button:hover { color: var(--pine); background: transparent; }
+.button:hover { color: var(--action-bg); background: transparent; }
 .cover-stage {
   position: relative;
   isolation: isolate;
@@ -153,6 +200,27 @@ p + p { margin-top: 1rem; }
 }
 
 .cover-stage::after { width: min(76%, 24rem); }
+
+:root[data-appearance="moon"] .cover-stage {
+  background: radial-gradient(ellipse at 61% 35%, #514636, #272d27 76%);
+}
+
+/* Wadi el-Hol tracings credited to Bruce Zuckerman and Lynn Swartz Dodd.
+   https://commons.wikimedia.org/wiki/File:Wadi_el-Hol_inscriptions_drawing.jpg */
+:root[data-appearance="moon"] .cover-stage::before {
+  inset: .8rem;
+  width: auto;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: url("wadi-el-hol.jpg") center / 100% auto no-repeat;
+  filter: invert(1) sepia(.85);
+  mix-blend-mode: screen;
+  opacity: .38;
+}
+
+:root[data-appearance="moon"] .cover-stage::after { border-color: #d4ae7125; }
+
 .cover-stage a {
   width: 49%;
   max-width: 15.4rem;
@@ -188,12 +256,12 @@ p + p { margin-top: 1rem; }
 .tooby-feature p { color: inherit; }
 .tooby-feature figcaption p { margin-block: .55rem; }
 .tooby-feature figcaption a { color: #f5d6a6; font-size: .92rem; }
-.tooby-feature blockquote { max-width: 46rem; margin: 0; color: #f0e6d1; }
+.tooby-feature blockquote { max-width: 46rem; margin: 0; color: #f0e6d1; font-size: clamp(1.025rem, 1.25vw, 1.125rem); }
 .tooby-feature .tyndale-quote {
   padding-inline-start: 1rem;
   border-inline-start: 1px solid #e6bf82;
   color: var(--cream);
-  font: clamp(1.8rem, 3.1vw, 3.1rem)/1.08 var(--display);
+  font: clamp(1.65rem, 2.6vw, 2.5rem)/1.13 var(--display);
 }
 
 .book-section { padding-block: clamp(3rem, 6.2vw, 5.4rem); }
@@ -256,7 +324,7 @@ p + p { margin-top: 1rem; }
 .source-credits a { font-weight: 650; }
 
 .verse-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 3rem); max-width: 50rem; }
-.commentary-section { background: #efe8dc; border-block: 1px solid var(--line); }
+.commentary-section { background: var(--note-wash); border-block: 1px solid var(--line); }
 .featured-note {
   display: grid;
   grid-template-columns: minmax(0, .75fr) minmax(0, 1fr);
@@ -307,10 +375,10 @@ p + p { margin-top: 1rem; }
 .page-viewer-actions { display: flex; align-items: center; gap: .8rem; font-size: .88rem; }
 .page-viewer-actions button {
   padding: .38rem .62rem;
-  border: 1px solid var(--pine);
+  border: 1px solid var(--action-bg);
   border-radius: .18rem;
-  background: var(--pine);
-  color: var(--cream);
+  background: var(--action-bg);
+  color: var(--action-ink);
   font: inherit;
   cursor: pointer;
 }
@@ -359,8 +427,10 @@ body:has(.page-viewer[open]) { overflow: hidden; }
 
 @media (max-width: 42rem) {
   .shell { width: calc(100% - 2.25rem); }
-  .header-inner, .footer-inner { flex-wrap: wrap; }
-  .header-inner { padding-block: .75rem; gap: .55rem 1.1rem; }
+  .footer-inner { flex-wrap: wrap; }
+  .header-inner { grid-template-columns: minmax(0, 1fr) auto; padding-block: .75rem; gap: .55rem 1.1rem; }
+  .site-nav { grid-area: 2 / 1 / auto / -1; }
+  .appearance-toggle { grid-area: 1 / 2; }
   .site-nav a { padding-block: .15rem; }
   .hero, .project-grid, .genesis-grid, .tooby-feature, .source-grid, .featured-note { grid-template-columns: 1fr; }
   .hero { padding-top: 2.55rem; }

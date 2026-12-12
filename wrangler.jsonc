@@ -3,14 +3,19 @@
   "name": "wethenameless-site",
   "main": "worker.mjs",
   "compatibility_date": "2026-12-07",
-  "compatibility_flags": ["global_fetch_private_origin"],
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
-    { "pattern": "wethenameless.com/*", "zone_name": "wethenameless.com" }
+    { "pattern": "wethenameless.com/*", "zone_name": "wethenameless.com" },
+    { "pattern": "the-book-of-we.org", "custom_domain": true }
   ],
   "assets": {
     "directory": "./site",
-    "not_found_handling": "none"
-  }
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  },
+  "r2_buckets": [
+    { "binding": "LEGACY_MEDIA", "bucket_name": "wethenameless-public-media" }
+  ]
 }

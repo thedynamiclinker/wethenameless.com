@@ -8,13 +8,21 @@ const site = new URL('../site/', import.meta.url);
 const unavailable = new URL('404.html', site);
 const videoPath = '/include/root-enterprise/spread-sheet-music.mp4';
 const videoSize = 38370267;
-const videoKey = 'sha256/4f6c7834a188af5a5afd1b1beb0f632a867e9e2cf0291936657a9beb5ff334c9';
+const mediaPrefix = '/_root-media/4f6c7834a188af5a5afd1b1beb0f632a867e9e2cf0291936657a9beb5ff334c9/';
+const partSize = 20 * 1024 * 1024;
+const video = await readFile(new URL(videoPath.slice(1), site));
 
 function environment() {
   return {
     ASSETS: {
       async fetch(request) {
         const url = new URL(request.url);
+        if (url.pathname.startsWith(mediaPrefix)) {
+          const match = /^(0|1)\.bin$/.exec(url.pathname.slice(mediaPrefix.length));
+          if (!match) return new Response(null, { status: 404 });
+          const offset = Number(match[1]) * partSize;
+          return new Response(video.subarray(offset, offset + partSize));
+        }
         const file = new URL(decodeURI(url.pathname.slice(1)) + (url.pathname.endsWith('/') ? 'index.html' : ''), site);
         try {
           return new Response(await readFile(file));
@@ -22,18 +30,6 @@ function environment() {
           if (error.code !== 'ENOENT') throw error;
           return new Response(await readFile(unavailable), { status: 404 });
         }
-      },
-    },
-    LEGACY_MEDIA: {
-      async head(key) {
-        assert.equal(key, videoKey);
-        return { size: videoSize };
-      },
-      async get(key, options) {
-        assert.equal(key, videoKey);
-        const video = await readFile(new URL(videoPath.slice(1), site));
-        const { offset, length } = options?.range ?? { offset: 0, length: videoSize };
-        return { body: video.subarray(offset, offset + length), size: video.length };
       },
     },
   };
@@ -100,6 +96,11 @@ for (const host of hosts) {
     assert.equal(ranged.headers.get('Content-Range'), `bytes 4-7/${videoSize}`);
     assert.equal(ranged.headers.get('Content-Length'), '4');
     assert.equal(await ranged.text(), 'ftyp');
+
+    const crossPart = await fetch(videoPath, { headers: { 'Range': `bytes=${partSize - 8}-${partSize + 7}` } });
+    assert.equal(crossPart.status, 206);
+    assert.deepEqual(Buffer.from(await crossPart.arrayBuffer()), video.subarray(partSize - 8, partSize + 8));
+    assert.equal((await fetch(mediaPrefix + '0.bin')).status, 404);
 
     const tail = await fetch(videoPath, { headers: { 'Range': 'bytes=-65' } });
     assert.equal(tail.status, 206);

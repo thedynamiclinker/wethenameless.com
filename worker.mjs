@@ -13,8 +13,32 @@ const videoPath = '/include/root-enterprise/spread-sheet-music.mp4';
 const videoSHA = '4f6c7834a188af5a5afd1b1beb0f632a867e9e2cf0291936657a9beb5ff334c9';
 const videoSize = 38370267;
 
-// R2 stores the original public video because it exceeds the static-asset limit.
-const videoKey = `sha256/${videoSHA}`;
+// Keep each immutable asset below Cloudflare's per-file upload limit.
+const partSize = 20971520;
+const mediaPrefix = `/_root-media/${videoSHA}/`;
+
+function videoStream(assets, publicURL, offset, length) {
+  const end = offset + length;
+  let index = Math.floor(offset / partSize);
+  return new ReadableStream({
+    async pull(controller) {
+      const partOffset = index * partSize;
+      if (partOffset >= end) {
+        controller.close();
+        return;
+      }
+      const partURL = new URL(`${mediaPrefix}${index}.bin`, publicURL);
+      const response = await assets.fetch(new Request(partURL));
+      if (!response.ok) throw new Error(`Video asset part ${index} is unavailable`);
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      if (bytes.length !== Math.min(partSize, videoSize - partOffset)) {
+        throw new Error(`Video asset part ${index} has the wrong length`);
+      }
+      controller.enqueue(bytes.subarray(Math.max(0, offset - partOffset), end - partOffset));
+      index += 1;
+    },
+  });
+}
 const videoETag = `"sha256-${videoSHA}"`;
 
 function byteRange(header) {
@@ -27,7 +51,7 @@ function byteRange(header) {
   return { offset: start, length: end - start + 1 };
 }
 
-async function serveVideo(request, bucket) {
+function serveVideo(request, assets) {
   const headers = new Headers({
     'Accept-Ranges': 'bytes',
     'Content-Type': 'video/mp4',
@@ -49,19 +73,14 @@ async function serveVideo(request, bucket) {
     return new Response(null, { status: 416, headers });
   }
 
-  const object = head
-    ? await bucket.head(videoKey)
-    : await bucket.get(videoKey, range ? { range } : undefined);
-  if (object?.size !== videoSize) {
-    return new Response('Video temporarily unavailable', { status: 503 });
-  }
-
-  headers.set('Content-Length', String(range ? range.length : videoSize));
+  const length = range ? range.length : videoSize;
+  headers.set('Content-Length', String(length));
   if (range) {
     const lastByte = range.offset + range.length - 1;
     headers.set('Content-Range', `bytes ${range.offset}-${lastByte}/${videoSize}`);
   }
-  return new Response(head ? null : object.body, { status: range ? 206 : 200, headers });
+  const body = head ? null : videoStream(assets, request.url, range?.offset ?? 0, length);
+  return new Response(body, { status: range ? 206 : 200, headers });
 }
 
 export default {
@@ -77,7 +96,8 @@ export default {
       return Response.redirect(new URL(destination, url), 302);
     }
 
-    if (url.pathname === videoPath) return serveVideo(request, env.LEGACY_MEDIA);
+    if (url.pathname.startsWith('/_root-media/')) return new Response('Not found', { status: 404 });
+    if (url.pathname === videoPath) return serveVideo(request, env.ASSETS);
     return env.ASSETS.fetch(request);
   },
 };

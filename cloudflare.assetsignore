@@ -1,3 +1,0 @@
-# Stage this file as .assetsignore at the root of the Cloudflare asset directory.
-# The same public path is served from the original bytes in LEGACY_MEDIA.
-/include/root-enterprise/spread-sheet-music.mp4

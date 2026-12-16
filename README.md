@@ -1,20 +1,33 @@
-# The Book of We website
+# We the Nameless website
 
-The `site/` tree is the public source for the two We hostnames and the native
-GitHub Pages site. The Root operator's `get-root websites` command produces an
-exact Pages artifact with source provenance. Use that artifact for Pages.
+The `site/` tree is the public source for [wethenameless.com](https://wethenameless.com/).
+This fork of [the-book-of-we.org](https://github.com/thedynamiclinker/the-book-of-we.org)
+has its own checkout and Cloudflare Worker.
 
-Run `python3 cloudflare-build.py <pages-artifact> <new-staging-directory>` to
-package the same release for Cloudflare. Pass `--com-account` and
-`--org-account` to pin the two Cloudflare accounts. The builder preserves the
-artifact's original public paths and splits the oversized legacy video into
-content-addressed static files. The Worker serves the original video URL and
-byte ranges.
+From this checkout, with Root’s `get` command on your path, test the Worker
+and package the committed site for Cloudflare.
 
-The staging directory contains separate route-free configs for .com and .org.
-Upload a new version of the existing .com Worker and keep its current route.
-The .org binding config adds the exact apex after the route-free deployment and
-the DNS preflight. The manifest records the source commit, file hashes, and
-original media hash for both deployments.
+```sh
+node --test test/worker.test.mjs
+work=$(mktemp -d)
+get websites --site thedynamiclinker/wethenameless.com --output "$work/export"
+python3 cloudflare-build.py "$work/export" "$work/release"
+```
 
-Run `node --test test/worker.test.mjs` to check the Worker behavior locally.
+The export records the source commit in `root-source.json`. The builder
+splits the oversized legacy video into content-addressed files and records
+their hashes and the original video hash in `release/manifest.json`. The
+Worker serves the original video URL and supports byte ranges.
+
+Upload a new version of `wethenameless-site` and keep its existing route.
+To pin the Cloudflare account, pass `--com-account ACCOUNT_ID` to the builder.
+
+```sh
+npx wrangler versions upload --config "$work/release/wrangler.com.jsonc"
+```
+
+Use the version ID from the upload to send traffic to the new version.
+
+```sh
+npx wrangler versions deploy VERSION_ID@100 --config "$work/release/wrangler.com.jsonc"
+```
